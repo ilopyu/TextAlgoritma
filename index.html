@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tugas Informatika</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      background: #fff;
+      color: #000;
+      transition: background 0.3s, color 0.3s;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      font-size: 24px;
+      margin: 0;
+    }
+    header h1 a {
+      text-decoration: none;
+      color: inherit;
+    }
+    header h2 {
+      font-size: 18px;
+      margin: 5px 0 0;
+      color: #555;
+    }
+    main {
+      background: #f9f9f9;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .controls {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #007bff;
+      color: #fff;
+      font-size: 14px;
+      transition: transform 0.2s, background 0.3s;
+    }
+    button:hover {
+      transform: scale(1.05);
+      background: #0056b3;
+    }
+    .social {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .social a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s;
+    }
+    .social a:hover {
+      transform: scale(1.1);
+      color: #e1306c;
+    }
+    /* Dark mode */
+    body.dark {
+      background: #121212;
+      color: #f1f1f1;
+    }
+    body.dark main {
+      background: #1e1e1e;
+      color: #f1f1f1;
+    }
+    body.dark header h2 {
+      color: #bbb;
+    }
+    body.dark a {
+      color: #4da3ff;
+    }
+    /* Halaman */
+    .page {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+    .page.active {
+      display: block;
+      opacity: 1;
+    }
+    /* Canvas animasi */
+    canvas {
+      position: fixed;
+      left: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+    #topCanvas {
+      top: 0;
+      height: 200px;
+    }
+    #bottomCanvas {
+      bottom: 0;
+      height: 200px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="topCanvas"></canvas>
+  <canvas id="bottomCanvas"></canvas>
+
+  <div id="mainPage" class="page active">
+    <div class="container">
+      <div class="controls">
+        <button onclick="toggleDarkMode()">🌓 Mode</button>
+      </div>
+      <header>
+        <h1><a href="#" onclick="showPage('aboutPage')">Fakhri Ahmad Alfanani</a></h1>
+        <h2>XII-12</h2>
+      </header>
+      <main>
+        <p>
+          Algoritma adalah serangkaian langkah logis dan sistematis untuk menyelesaikan suatu masalah. Istilah ini berasal dari nama matematikawan Persia, Abu Ja’far Muhammad Ibn Musa Al-Khawarizmi, yang menjadi dasar lahirnya algoritma modern dan banyak digunakan dalam pemrograman komputer. Sebuah proses bisa disebut algoritma jika memenuhi ciri-ciri tertentu, yaitu langkah-langkahnya terbatas, jelas, memiliki input dan output, efektif dijalankan, serta bersifat umum sehingga dapat diterapkan pada berbagai persoalan. Dalam dunia pemrograman, algoritma disusun dengan tiga struktur dasar, yaitu urutan (sequential), percabangan (conditional), dan perulangan (looping) agar logika program berjalan dengan baik.
+
+Jenis-jenis algoritma yang sering digunakan meliputi algoritma sorting untuk mengurutkan data, algoritma searching untuk mencari data, algoritma rekursif yang memanggil dirinya sendiri, serta algoritma greedy yang memilih solusi terbaik di setiap tahap seperti algoritma Dijkstra untuk mencari rute terpendek. Agar algoritma dapat bekerja secara optimal, ia harus memenuhi syarat tertentu, yakni logis, efisien, dan terstruktur sehingga mudah dipahami dan diterapkan dalam berbagai kondisi.
+
+Contoh penerapan algoritma bisa ditemukan dalam aktivitas sehari-hari. Misalnya, algoritma membuat teh yang dimulai dengan merebus air, menyiapkan gelas, mencelupkan kantong teh, menambahkan gula, hingga siap diminum. Contoh lain adalah algoritma pergi ke sekolah yang meliputi rutinitas bangun tidur, mandi, sarapan, memakai seragam, mengambil tas, dan berangkat. Begitu juga algoritma menggunakan mesin ATM yang diawali dengan memasukkan kartu, mengetik PIN, memilih transaksi, menentukan jumlah, hingga mengambil uang dan kartu kembali. Dari contoh-contoh tersebut terlihat bahwa algoritma tidak hanya berlaku di bidang teknologi, melainkan juga melekat erat dalam kehidupan manusia.
+        </p>
+        <p>
+          Sumber: <a href="https://telkomuniversity.ac.id/apa-itu-algoritma-pengertian-ciri-ciri-jenis-dan-contohnya-dalam-kehidupan-sehari-hari/" target="_blank">
+            Telekomunikasiversity — Algoritma
+          </a>
+        </p>
+      </main>
+      <div class="social">
+        <a href="https://www.instagram.com/twelvepoint12_?igsh=b3k0N2FmNzJ0amxi" target="_blank">
+          <span>📷</span> Kelas
+        </a>
+        <a href="https://www.instagram.com/constellion46?igsh=MXZpNDd3NzZsd2Z6OA==" target="_blank">
+          <span>📷</span> Angkatan
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="aboutPage" class="page">
+    <div class="container">
+      <div class="controls">
+        <button onclick="showPage('mainPage')">⬅ Kembali</button>
+      </div>
+      <header>
+        <h1>Tentang Pembuat Web</h1>
+      </header>
+      <main>
+        <p>
+          Fakhri Ahmad Alfanani seorang pelajar kelas XII-12 di MAN 1 CIREBON, Dia membuat website ini tidak sepenuhnya Dia sendiri, Ia membuat dengan bantuan AI (ChatGPT). Jadi jangan terlalu berharap banyak, karna saya pun masih belajar.
+        </p>
+        <p>
+          Kurang lebihnya mohon maaf terimakasih.
+        </p>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Halaman switch
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('active');
+      });
+      const newPage = document.getElementById(pageId);
+      newPage.classList.add('active');
+    }
+
+    // Dark mode toggle
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark');
+    }
+
+    // Canvas setup anti-blur
+    function setupCanvas(canvas) {
+      const ctx = canvas.getContext("2d");
+      function resize() {
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = parseInt(canvas.style.height) * dpr;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.scale(dpr, dpr);
+      }
+      window.addEventListener("resize", resize);
+      resize();
+      return ctx;
+    }
+
+    const topCanvas = document.getElementById("topCanvas");
+    const bottomCanvas = document.getElementById("bottomCanvas");
+    const ctxTop = setupCanvas(topCanvas);
+    const ctxBottom = setupCanvas(bottomCanvas);
+
+    // Data bintang dan awan
+    let stars = [];
+    let clouds = [];
+    for (let i = 0; i < 50; i++) {
+      stars.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * 200,
+        r: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 0.5,
+        dy: (Math.random() - 0.5) * 0.5
+      });
+    }
+    for (let i = 0; i < 5; i++) {
+      clouds.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * 150,
+        dx: 0.3 + Math.random() * 0.2
+      });
+    }
+
+    function drawNight(ctxT, ctxB) {
+      ctxT.fillStyle = "white";
+      ctxB.fillStyle = "white";
+      stars.forEach(star => {
+        ctxT.beginPath();
+        ctxT.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+        ctxT.fill();
+
+        ctxB.beginPath();
+        ctxB.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+        ctxB.fill();
+
+        star.x += star.dx;
+        star.y += star.dy;
+        if (star.x < 0 || star.x > window.innerWidth) star.dx *= -1;
+        if (star.y < 0 || star.y > 200) star.dy *= -1;
+      });
+    }
+
+    function drawDay(ctxT, ctxB) {
+      // Matahari
+      ctxT.beginPath();
+      ctxT.arc(80, 80, 40, 0, Math.PI * 2);
+      ctxT.fillStyle = "yellow";
+      ctxT.fill();
+
+      // Awan
+      ctxT.fillStyle = "rgba(255,255,255,0.8)";
+      clouds.forEach(cloud => {
+        ctxT.beginPath();
+        ctxT.ellipse(cloud.x, cloud.y, 50, 20, 0, 0, Math.PI * 2);
+        ctxT.fill();
+        ctxT.beginPath();
+        ctxT.ellipse(cloud.x + 30, cloud.y + 10, 40, 15, 0, 0, Math.PI * 2);
+        ctxT.fill();
+
+        cloud.x += cloud.dx;
+        if (cloud.x - 60 > window.innerWidth) cloud.x = -60;
+      });
+
+      // sedikit awan di bawah
+      ctxB.fillStyle = "rgba(255,255,255,0.7)";
+      ctxB.beginPath();
+      ctxB.ellipse(150, 80, 60, 20, 0, 0, Math.PI * 2);
+      ctxB.fill();
+    }
+
+    function animate() {
+      ctxTop.clearRect(0, 0, topCanvas.width, topCanvas.height);
+      ctxBottom.clearRect(0, 0, bottomCanvas.width, bottomCanvas.height);
+
+      if (document.body.classList.contains("dark")) {
+        drawNight(ctxTop, ctxBottom);
+      } else {
+        drawDay(ctxTop, ctxBottom);
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+      </html>
